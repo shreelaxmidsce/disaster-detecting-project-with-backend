@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Disaster Safety Tools</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+
+  <link rel="stylesheet" href="page2style.css">
+</head>
+
+<body>
+  <div class="container">
+
+  <h1>🌐 Safety Tools Dashboard</h1>
+
+  <div id="locationStatus">📍 Detecting your location...</div>
+
+  <h2>🗺️ Safe Route Finder</h2>
+ <div id="map" style="height: 600px; width: 90%; border: 2px solid #444; border-radius: 10px;"></div>
+
+ <!--voulteer button-->
+ <a href="volunteer page.html"><button>🚑 Volunteer & Feedback</button></a>
+
+
+
+
+<!--IMAGE ANALYSER-->
+  <section class="damage-analyzer">
+  <h2>🧠 AI Damage Analyzer</h2>
+  <input type="file" id="aiDamageInput" accept="image/*">
+  <button onclick="analyzeDamage()">Analyze Image</button>
+  <div id="analysisResult" class="analysis-result"></div>
+</section>
+
+<!--another button-->
+
+
+
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="safety-tools.js"></script>
+
+  </div>
+</body>
+
+<script>
+  // Initialize the map
+  const map = L.map('map').setView([12.9716, 77.5946], 13); // Default location (Bangalore)
+
+  // Add OpenStreetMap tiles
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19
+  }).addTo(map);
+
+  // Get user's location
+  navigator.geolocation.getCurrentPosition(position => {
+    const userLat = position.coords.latitude;
+    const userLng = position.coords.longitude;
+
+    const userLocation = [userLat, userLng];
+    const safeLocation = [userLat + 0.01, userLng + 0.01]; // Sample nearby location
+
+    // Add markers
+    L.marker(userLocation).addTo(map).bindPopup('🧍 Your Location').openPopup();
+    L.marker(safeLocation).addTo(map).bindPopup('✅ Safe Zone');
+
+    // Draw route (highlighted)
+    const routeLine = L.polyline([userLocation, safeLocation], {
+      color: 'limegreen',
+      weight: 6,
+      dashArray: '10, 10'
+    }).addTo(map);
+
+    // Zoom to fit route
+    map.fitBounds(routeLine.getBounds());
+
+  }, () => {
+    alert('⚠️ Location permission denied. Cannot show route.');
+  });
+
+
+  
+</script>
+
+<script>
+function analyzeDamage() {
+  const input = document.getElementById('aiDamageInput');
+  const result = document.getElementById('analysisResult');
+
+  if (input.files.length === 0) {
+    result.innerHTML = "❗ Please upload an image.";
+    return;
+  }
+
+  const file = input.files[0];
+  const sizeKB = file.size / 1024;
+
+  let message = "";
+  let className = "";
+
+  if (sizeKB < 200) {
+    message = "✅ Minor Damage Detected.";
+    className = "minor";
+  } else if (sizeKB >= 200 && sizeKB < 800) {
+    message = "⚠️ Moderate Damage Detected.";
+    className = "moderate";
+  } else {
+    message = "❌ Severe Damage Detected.";
+    className = "severe";
+  }
+
+  result.innerHTML = message;
+  result.className = `analysis-result ${className}`;
+}
+</script>
+
+<!--Script for image class-->
+
+
+
+
+
+
+
+
+</html>

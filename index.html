@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=3.0, maximum-scale=3.0, user-scalable=no">
+
+
+  <title>Disaster Alert Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <h1><center>🆘 Disaster Alert Dashboard</center></h1>
+  </header>
+
+  <main class="container">
+
+    <!-- Emergency Buttons Section -->
+    <section class="emergency-section">
+      <div class="emergency-header">
+  <h2 class="emergency-title">🚨 Emergency Alerts</h2>
+  <a href="safety-tools.html">
+    <button class="tools-button">🔍 Safety Tools</button>
+  </a>
+</div>
+
+
+      
+      <div class="emergency-buttons">
+        <button onclick="triggerEmergency('fire')">🔥 Fire</button>
+        <button onclick="triggerEmergency('flood')">🌊 Flood</button>
+        <button onclick="triggerEmergency('earthquake')">🌍 Earthquake</button>
+        <button onclick="triggerEmergency('terrorist')">💣 Terrorist Attack</button>
+        <button onclick="triggerEmergency('help')">🚨 Need Help</button>
+      </div>
+      <!-- Next page Button-->
+
+
+
+    </section>
+
+    <!-- Custom Alert Box -->
+    <div id="customAlert" class="custom-alert">
+      <strong>Saver says: be safe</strong>
+      <p id="customAlertMessage"></p>
+      <button onclick="closeCustomAlert()">OK</button>
+    </div>
+
+    <!-- Safety Actions -->
+    <section class="safety-check">
+      <button onclick="markSafe()">✅ I Am Safe</button>
+      <button onclick="reportDamage()">📷 Report Damage</button>
+      <input type="file" id="damageFileInput" style="display: none;" accept="image/*" onchange="handleDamageImage(event)" />
+    </section>
+
+    
+    <div id="damagePreviewArea" style="margin-top: 10px;"></div>
+    
+
+    <!-- Chatbot Section -->
+    <section class="chatbot">
+      <h2>💬 Safety Chatbot</h2>
+      <div id="chatArea" class="chat-area"></div>
+      <input type="text" id="chatInput" placeholder="Ask safety tips..." />
+      <button onclick="askBot()">Ask</button>
+      <p id="botResponse"></p>
+    </section>
+
+    <!-- Alert History -->
+    <section>
+      <h2>📜 Alert History</h2>
+      <ul id="historyLog"></ul>
+    </section>
+
+    <!-- Reset Button -->
+    <footer style="margin-top: 20px;">
+      <button onclick="resetAllData()" class="reset-button">
+        🔁 Reset All Data
+      </button>
+    </footer>
+
+  
+
+  </main>
+
+  <!-- JavaScript files -->
+  <script src="script.js"></script>
+  <script src="app.js"></script>
+  <script src="chatbot/chatbot.js"></script>
+</body>
+</html>
+
